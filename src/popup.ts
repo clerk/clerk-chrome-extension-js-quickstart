@@ -53,7 +53,13 @@ clerk
     afterSignOutUrl: POPUP_URL,
     signInForceRedirectUrl: POPUP_URL,
     signUpForceRedirectUrl: POPUP_URL,
-    allowedRedirectProtocols: ['chrome-extension:'],
+    // OAuth and SAML can't complete in a popup, so hide the social buttons.
+    appearance: {
+      elements: {
+        socialButtonsRoot: { display: 'none' },
+        dividerRow: { display: 'none' },
+      },
+    },
   })
   .then(() => {
     clerk.addListener(render);

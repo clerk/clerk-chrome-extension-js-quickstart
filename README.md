@@ -63,32 +63,13 @@ To run the example locally, you need to:
 
 1. Sign up for a Clerk account at [https://clerk.com](https://dashboard.clerk.com/sign-up?utm_source=readme\&utm_medium=owned\&utm_campaign=chrome-extension\&utm_content=10-24-2023\&utm_term=clerk-chrome-extension-quickstart).
 
-2. Go to the [Clerk dashboard](https://dashboard.clerk.com?utm_source=readme\&utm_medium=owned\&utm_campaign=chrome-extension\&utm_content=10-24-2023\&utm_term=clerk-chrome-extension-quickstart) and create an application.
+2. Go to the [Clerk dashboard](https://dashboard.clerk.com?utm_source=readme\&utm_medium=owned\&utm_campaign=chrome-extension\&utm_content=10-24-2023\&utm_term=clerk-chrome-extension-quickstart) and create an application. Then:
+   1. [Enable the Native API](https://clerk.com/docs/getting-started/quickstart/chrome-extension-js#enable-native-api) on the **Native applications** page.
+   2. On your development instance's [**Protections**](https://dashboard.clerk.com/~/protect/protections) page, turn off **Challenge suspicious sign-ups** (or **Bot sign-up protection**, on older applications) and **Require Device Intelligence checks**. Development instances treat the extension as a browser, and it can't run these checks, so sign-ups fail while they're on. See [Turn off bot protection](https://clerk.com/docs/getting-started/quickstart/chrome-extension-js#turn-off-bot-protection).
 
 3. Copy [`.env.example`](./.env.example) to `.env` file, then set the required Clerk environment variables.
 
-4. `pnpm install` the required dependencies.
-
-   The first time you install packages you may need to approve builds. Use:
-
-   ```bash
-   pnpm approve-builds
-   ```
-
-   > **Note:** `pnpm approve-builds` is interactive. If you need a non-interactive alternative, add the following to `package.json`. This list may need updating when dependencies change.
-   >
-   > ```json
-   > "pnpm": {
-   >   "onlyBuiltDependencies": [
-   >     "@clerk/shared",
-   >     "browser-tabs-lock",
-   >     "bufferutil",
-   >     "core-js",
-   >     "esbuild",
-   >     "utf-8-validate"
-   >   ]
-   > }
-   > ```
+4. `pnpm install` the required dependencies. The repo pins pnpm 11, and `pnpm-workspace.yaml` already skips the build scripts that none of the dependencies need.
 
 5. Update `host_permissions` in `build/manifest.json`. Add your Clerk Frontend API domain so the extension can send cookies and authenticate with Clerk. You can get your Frontend API URL from the [API Keys](https://dashboard.clerk.com/~/api-keys) section of the [Clerk Dashboard](https://dashboard.clerk.com/).
 
@@ -106,6 +87,18 @@ To run the example locally, you need to:
    2. Enable **Developer mode** (top right)
    3. Click **Load unpacked**
    4. Select the `build/` directory inside this project
+
+8. Optional: keep your extension's ID stable. Without a `key` in its manifest, Chrome bases the extension's CRX ID on the folder it's loaded from. The ID changes if you move the folder or use another computer, which can cause errors with the Clerk integration once you add it to [allowed origins](https://clerk.com/docs/guides/development/deployment/chrome-extension#add-the-extensions-id-to-your-web-apps-allowed-origins). To keep it stable, [generate a public key](https://clerk.com/docs/guides/development/configure-consistent-crx-id#generate-your-keypairs), then add it to `build/manifest.json` as `"key": "<YOUR_PUBLIC_KEY>"`. The rest of that guide uses WXT, so skip it. The Chrome Web Store gives your extension its own key when you first upload it, and it may reject a new item that already has a `key`, so remove `key` from `build/manifest.json` before your first upload. After that, or if you've already uploaded the extension, [copy its public key from the Chrome Developer Dashboard](https://clerk.com/docs/guides/development/configure-consistent-crx-id#copy-the-public-key) and use it instead.
+
+## Build for production
+
+1. In `build/manifest.json`, remove `http://localhost/*` from `host_permissions`, and replace the Frontend API URL with your production instance's Frontend API URL.
+2. In `.env`, set `CLERK_PUBLISHABLE_KEY` to your production instance's Publishable Key.
+3. Run `pnpm build`.
+
+On your production instance's [**Protections**](https://dashboard.clerk.com/~/protect/protections) page, leave **Challenge suspicious sign-ups** and **Require Device Intelligence checks** on. If you clone your development instance to create your production instance, the clone copies these settings, so turn both back on in production. In production, `<ClerkProvider>` and `createClerkClient()` with `background: true` use the Native API, and neither protection applies to native clients. Because the Native API is public, attackers can also use it to bypass challenge-based protections. See [Native API considerations](https://clerk.com/docs/guides/protect/getting-started#native-api-considerations).
+
+For the remaining steps, including adding your extension's ID to your production instance's `allowed_origins`, see [Deploy a Chrome Extension to production](https://clerk.com/docs/guides/development/deployment/chrome-extension). The guide uses WXT, so skip its WXT-specific steps.
 
 ## Learn more
 
