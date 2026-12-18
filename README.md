@@ -92,7 +92,7 @@ To run the example locally, you need to:
 
 ## Build for production
 
-1. In `build/manifest.json`, replace the Frontend API URL in `host_permissions` with your production instance's Frontend API URL.
+1. In `build/manifest.json`, remove `http://localhost/*` from `host_permissions`, and replace the Frontend API URL with your production instance's Frontend API URL.
 2. In `.env`, set `CLERK_PUBLISHABLE_KEY` to your production instance's Publishable Key.
 3. Run `pnpm build`.
 
