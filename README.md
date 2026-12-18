@@ -65,7 +65,7 @@ To run the example locally, you need to:
 
 2. Go to the [Clerk dashboard](https://dashboard.clerk.com?utm_source=readme\&utm_medium=owned\&utm_campaign=chrome-extension\&utm_content=10-24-2023\&utm_term=clerk-chrome-extension-quickstart) and create an application. Then:
    1. [Enable the Native API](https://clerk.com/docs/getting-started/quickstart/chrome-extension-js#enable-native-api) on the **Native applications** page.
-   2. On your development instance's [**Protections**](https://dashboard.clerk.com/~/protect/protections) page, turn off **Challenge suspicious sign-ups** (or **Bot sign-up protection**, on older applications) and **Require Device Intelligence checks**. Development instances treat the extension as a browser, and it can't run these checks, so sign-ups fail while they're on. Leave them on for production. If you clone your development instance to create your production instance, the clone copies these settings, so turn both back on in production. Because the Native API is public, attackers can also use it to bypass challenge-based protections. See [Native API considerations](https://clerk.com/docs/guides/protect/getting-started#native-api-considerations). See [Turn off bot protection](https://clerk.com/docs/getting-started/quickstart/chrome-extension-js#turn-off-bot-protection).
+   2. On your development instance's [**Protections**](https://dashboard.clerk.com/~/protect/protections) page, turn off **Challenge suspicious sign-ups** (or **Bot sign-up protection**, on older applications) and **Require Device Intelligence checks**. Development instances treat the extension as a browser, and it can't run these checks, so sign-ups fail while they're on. See [Turn off bot protection](https://clerk.com/docs/getting-started/quickstart/chrome-extension-js#turn-off-bot-protection).
 
 3. Copy [`.env.example`](./.env.example) to `.env` file, then set the required Clerk environment variables.
 
@@ -89,6 +89,14 @@ To run the example locally, you need to:
    4. Select the `build/` directory inside this project
 
 8. Optional: keep your extension's ID stable. Without a `key` in its manifest, Chrome bases the extension's CRX ID on the folder it's loaded from, so the ID changes if you move the folder or use another computer. To keep it stable, [generate a public key](https://clerk.com/docs/guides/development/configure-consistent-crx-id#generate-your-keypairs), then add it to `build/manifest.json` as `"key": "<YOUR_PUBLIC_KEY>"`. The rest of that guide uses WXT, so skip it. If you've already uploaded the extension to the Chrome Web Store, [copy its public key from the Chrome Developer Dashboard](https://clerk.com/docs/guides/development/configure-consistent-crx-id#copy-the-public-key) instead.
+
+## Build for production
+
+1. In `build/manifest.json`, replace the Frontend API URL in `host_permissions` with your production instance's Frontend API URL.
+2. In `.env`, set `CLERK_PUBLISHABLE_KEY` to your production instance's Publishable Key.
+3. Run `pnpm build`.
+
+On your production instance's [**Protections**](https://dashboard.clerk.com/~/protect/protections) page, leave **Challenge suspicious sign-ups** and **Require Device Intelligence checks** on. If you clone your development instance to create your production instance, the clone copies these settings, so turn both back on in production. Because the Native API is public, attackers can also use it to bypass challenge-based protections. See [Native API considerations](https://clerk.com/docs/guides/protect/getting-started#native-api-considerations).
 
 ## Learn more
 
