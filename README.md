@@ -88,6 +88,8 @@ To run the example locally, you need to:
    3. Click **Load unpacked**
    4. Select the `build/` directory inside this project
 
+8. Optional: keep your extension's ID stable. Without a `key` in its manifest, Chrome bases the extension's CRX ID on the folder it's loaded from, so the ID changes if you move the folder or use another computer. To keep it stable, [generate a public key](https://clerk.com/docs/guides/development/configure-consistent-crx-id#generate-your-keypairs), then add it to `build/manifest.json` as `"key": "<YOUR_PUBLIC_KEY>"`. The rest of that guide uses WXT, so skip it. If you've already uploaded the extension to the Chrome Web Store, [copy its public key from the Chrome Developer Dashboard](https://clerk.com/docs/guides/development/configure-consistent-crx-id#copy-the-public-key) instead.
+
 ## Learn more
 
 To learn more about Clerk and Chrome Extensions, check out the following resources:
