@@ -96,7 +96,11 @@ To run the example locally, you need to:
 2. In `.env`, set `CLERK_PUBLISHABLE_KEY` to your production instance's Publishable Key.
 3. Run `pnpm build`.
 
-On your production instance's [**Protections**](https://dashboard.clerk.com/~/protect/protections) page, leave **Challenge suspicious sign-ups** and **Require Device Intelligence checks** on. If you clone your development instance to create your production instance, the clone copies these settings, so turn both back on in production. Because the Native API is public, attackers can also use it to bypass challenge-based protections. See [Native API considerations](https://clerk.com/docs/guides/protect/getting-started#native-api-considerations).
+On your production instance's [**Protections**](https://dashboard.clerk.com/~/protect/protections) page, leave **Challenge suspicious sign-ups** and **Require Device Intelligence checks** on. If you clone your development instance to create your production instance, the clone copies these settings, so turn both back on in production. In production, `<ClerkProvider>` and `createClerkClient()` with `background: true` use the Native API, and neither protection applies to native clients. Because the Native API is public, attackers can also use it to bypass challenge-based protections. See [Native API considerations](https://clerk.com/docs/guides/protect/getting-started#native-api-considerations).
+
+This popup uses a plain `createClerkClient()`, which has its own session and doesn't use the Native API in production. Sign-up from it against a production instance with both protections on hasn't been tested, so test sign-up against your production instance before release. Don't turn the protections off in production.
+
+For the remaining steps, including adding your extension's ID to your production instance's `allowed_origins`, see [Deploy a Chrome Extension to production](https://clerk.com/docs/guides/development/deployment/chrome-extension). The guide uses WXT, so skip its WXT-specific steps.
 
 ## Learn more
 
